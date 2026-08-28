@@ -60,8 +60,15 @@ Tiny ImageNet，64×64 RGB，一张秘密图对一张载体图，训练 64 轮�
 ### 环境要求
 
 - Python 3.8–3.10（TensorFlow 2.7 在更新的版本上装不上）
-- 强烈建议使用支持 CUDA 的 GPU；当年的实验跑在 CUDA 11.3 + cuDNN 8.2 上
-- 数据集约需 250 MB 磁盘空间
+- 约 750 MB 空闲磁盘：数据集下载包 237 MB，解压后约 475 MB
+- 强烈建议使用支持 CUDA 的 GPU。当年的实验跑在 Windows 上的
+  **CUDA 11.3 + cuDNN 8.2**，两者都从 NVIDIA 获取（[CUDA Toolkit 存档](https://developer.nvidia.com/cuda-toolkit-archive)、[cuDNN 存档](https://developer.nvidia.com/rdp/cudnn-archive)，需要免费账号）。
+  如果你用的是别的 TensorFlow 版本，请查它的
+  [官方测试通过的构建组合](https://www.tensorflow.org/install/source#gpu)
+  去配对应的 CUDA/cuDNN，不要直接照搬这里的版本号。
+
+除此之外没有任何需要手动准备的东西：依赖全在 [安装](#安装) 那几个文件里，数据集见下面的
+[下载数据集](#下载数据集)。万一数据集没放到位就开跑，程序会直接报错，并把下载地址打印在错误信息里。
 
 ### 安装
 
@@ -99,6 +106,8 @@ pip install -r requirements-lock.txt
 curl -O http://cs231n.stanford.edu/tiny-imagenet-200.zip
 unzip -q tiny-imagenet-200.zip
 ```
+
+解压到仓库根目录即可——训练脚本默认就找 `./tiny-imagenet-200`。如果你的数据集统一放在别处，用 `--data-dir` 指过去。解压完 zip 就可以删了。
 
 ### 运行
 

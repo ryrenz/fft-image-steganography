@@ -60,8 +60,19 @@ Robustness numbers under noise, JPEG and rotation are **not** reproduced here on
 ### Prerequisites
 
 - Python 3.8–3.10 (TensorFlow 2.7 does not build on newer versions)
-- A CUDA-capable GPU is strongly recommended; the original runs used CUDA 11.3 + cuDNN 8.2
-- ~250 MB of disk for the dataset
+- ~750 MB of free disk: the dataset is a 237 MB download that unpacks to ~475 MB
+- A CUDA-capable GPU is strongly recommended. The original runs used
+  **CUDA 11.3 + cuDNN 8.2** on Windows; both come from NVIDIA
+  ([CUDA Toolkit archive](https://developer.nvidia.com/cuda-toolkit-archive),
+  [cuDNN archive](https://developer.nvidia.com/rdp/cudnn-archive), free account
+  required). If you are on a different TensorFlow version, check its
+  [tested build configurations](https://www.tensorflow.org/install/source#gpu)
+  for the matching CUDA/cuDNN pair rather than reusing these numbers.
+
+Nothing else needs to be fetched by hand: every dependency comes from the files
+in [Install](#install), and the dataset from [Get the dataset](#get-the-dataset)
+below. If you run the trainer without the dataset in place, it fails with the
+download URL in the error message.
 
 ### Install
 
@@ -105,6 +116,10 @@ it at a mirror (`channel_alias: https://mirrors.aliyun.com/anaconda`) — the
 curl -O http://cs231n.stanford.edu/tiny-imagenet-200.zip
 unzip -q tiny-imagenet-200.zip
 ```
+
+Unzip it in the repo root — `./tiny-imagenet-200` is where the trainer looks by
+default. Point `--data-dir` elsewhere if you keep datasets in a shared location.
+The zip can be deleted once unpacked.
 
 ### Run
 
