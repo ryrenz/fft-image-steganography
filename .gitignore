@@ -1,0 +1,25 @@
+# Datasets and run artifacts
+tiny-imagenet-200/
+tiny-imagenet-200.zip
+runs/
+results/
+*.h5
+*.ckpt
+*.jpg
+*.jpeg
+!docs/assets/*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,8 @@
+# Versions the thesis experiments were run with (Python 3.8, CUDA 11.3 + cuDNN 8.2).
+# Newer releases generally work; TensorFlow 2.x is required for tf.signal.fft2d.
+tensorflow==2.7.0
+numpy==1.22.3
+scikit-image==0.19.2
+opencv-python==4.5.5.64
+matplotlib==3.5.2
+tqdm==4.64.0

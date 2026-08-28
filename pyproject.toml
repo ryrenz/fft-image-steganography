@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fftsteg"
+version = "0.1.0"
+description = "Deep image steganography with a Fourier-domain branch"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["steganography", "watermarking", "fft", "deep-learning", "keras"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "tensorflow>=2.7,<3",
+    "numpy>=1.21",
+    "scikit-image>=0.19",
+    "opencv-python>=4.5",
+    "matplotlib>=3.5",
+    "tqdm>=4.62",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+fftsteg = "fftsteg.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ryrenz/fft-image-steganography"
+Issues = "https://github.com/ryrenz/fft-image-steganography/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
