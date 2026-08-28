@@ -51,10 +51,14 @@ def evaluate(encoder, decoder, secret, cover, imaginary, run_attacks: bool = Tru
 
 def format_report(report: dict[str, dict[str, float]]) -> str:
     """Render an evaluation report as a fixed-width table."""
-    lines = [f"{'stage':<10}{'SSIM':>10}{'PSNR (dB)':>12}{'MSE':>12}", "-" * 44]
+    lines = [
+        f"{'stage':<10}{'SSIM':>10}{'PSNR (dB)':>12}{'MSE':>12}{'px err':>10}",
+        "-" * 54,
+    ]
     for stage, scores in report.items():
         lines.append(
-            f"{stage:<10}{scores['ssim']:>10.4f}{scores['psnr']:>12.2f}{scores['mse']:>12.6f}"
+            f"{stage:<10}{scores['ssim']:>10.4f}{scores['psnr']:>12.2f}"
+            f"{scores['mse']:>12.6f}{scores['px_err']:>10.2f}"
         )
     return "\n".join(lines)
 

@@ -51,7 +51,7 @@ def main(argv=None) -> int:
     from fftsteg.evaluate import evaluate, format_report, panel_columns
     from fftsteg.models import build_stego_model
     from fftsteg.train import train
-    from fftsteg.visualize import plot_loss, plot_panel
+    from fftsteg.visualize import plot_error_histogram, plot_loss, plot_panel
 
     variant = "fft" if args.use_fft else "baseline"
     out_dir = os.path.join(args.output_dir, variant)
@@ -85,6 +85,11 @@ def main(argv=None) -> int:
     with open(os.path.join(out_dir, "metrics.json"), "w", encoding="utf-8") as handle:
         json.dump({"history": history, "metrics": report}, handle, indent=2)
     plot_panel(panel_columns(images), path=os.path.join(out_dir, "panel.png"), seed=args.seed)
+    plot_error_histogram(
+        abs(images["stego"] - images["cover"]),
+        abs(images["revealed"] - images["secret"]),
+        path=os.path.join(out_dir, "error_histogram.png"),
+    )
 
     print(f"artifacts written to {out_dir}")
     return 0

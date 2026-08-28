@@ -89,11 +89,11 @@ python -m fftsteg train --epochs 64 --batch-size 32
 python -m fftsteg train --epochs 64 --batch-size 32 --no-fft
 ```
 
-每次运行都会把 `encoder.h5`、`decoder.h5`、`loss.png`、`panel.png` 和 `metrics.json` 写进 `runs/fft/` 或 `runs/baseline/`，并打印这样一张表：
+每次运行都会把 `encoder.h5`、`decoder.h5`、`loss.png`、`panel.png`、`error_histogram.png` 和 `metrics.json` 写进 `runs/fft/` 或 `runs/baseline/`，并打印这样一张表：
 
 ```
-stage          SSIM   PSNR (dB)         MSE
---------------------------------------------
+stage          SSIM   PSNR (dB)         MSE    px err
+------------------------------------------------------
 cover        <载体图像 vs. 含密图像>
 secret       <秘密图像 vs. 还原出的秘密图像>
 noise        <叠加高斯噪声之后>
@@ -134,7 +134,7 @@ history = train(encoder, decoder, joint, secret, cover, imaginary, epochs=64)
 
 ### 内置鲁棒性评估
 
-`fftsteg.evaluate` 会先算载体保真度和秘密图还原质量，再把含密图像分别送过三种信道失真——高斯噪声、JPEG 重压缩、45° 旋转——然后逐个重新解码。旋转那一档会把参照的秘密图也旋转同样角度，这样指标衡量的才是载荷受到的破坏，而不是旋转本身。
+`fftsteg.evaluate` 会先算载体保真度和秘密图还原质量——包括深度隐写文献里常引用的 0-255 尺度逐像素误差——再把含密图像分别送过三种信道失真——高斯噪声、JPEG 重压缩、45° 旋转——然后逐个重新解码。旋转那一档会把参照的秘密图也旋转同样角度，这样指标衡量的才是载荷受到的破坏，而不是旋转本身。
 
 ```python
 from fftsteg.evaluate import evaluate, format_report

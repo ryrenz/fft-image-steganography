@@ -89,11 +89,11 @@ python -m fftsteg train --epochs 64 --batch-size 32
 python -m fftsteg train --epochs 64 --batch-size 32 --no-fft
 ```
 
-Each run writes `encoder.h5`, `decoder.h5`, `loss.png`, `panel.png` and `metrics.json` into `runs/fft/` or `runs/baseline/`, and prints a table like:
+Each run writes `encoder.h5`, `decoder.h5`, `loss.png`, `panel.png`, `error_histogram.png` and `metrics.json` into `runs/fft/` or `runs/baseline/`, and prints a table like:
 
 ```
-stage          SSIM   PSNR (dB)         MSE
---------------------------------------------
+stage          SSIM   PSNR (dB)         MSE    px err
+------------------------------------------------------
 cover        <cover image vs. stego image>
 secret       <secret image vs. recovered secret>
 noise        <after additive Gaussian noise>
@@ -134,7 +134,7 @@ history = train(encoder, decoder, joint, secret, cover, imaginary, epochs=64)
 
 ### Robustness evaluation built in
 
-`fftsteg.evaluate` scores cover fidelity and secret recovery, then replays the stego images through three channel distortions — Gaussian noise, JPEG re-compression, and a 45° rotation — and re-decodes each one. The rotation case rotates the reference secret too, so the metric measures damage to the payload rather than the rotation itself.
+`fftsteg.evaluate` scores cover fidelity and secret recovery -- including the per-pixel error on a 0-255 scale that the deep-steganography literature usually quotes -- then replays the stego images through three channel distortions — Gaussian noise, JPEG re-compression, and a 45° rotation — and re-decodes each one. The rotation case rotates the reference secret too, so the metric measures damage to the payload rather than the rotation itself.
 
 ```python
 from fftsteg.evaluate import evaluate, format_report

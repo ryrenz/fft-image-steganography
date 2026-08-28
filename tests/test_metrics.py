@@ -1,6 +1,7 @@
 """Tests for the image quality metrics."""
 
 import numpy as np
+import pytest
 
 from fftsteg.metrics import mse, psnr
 
@@ -17,3 +18,12 @@ def test_psnr_falls_as_error_grows():
     slightly_off = image + rng.normal(0, 0.01, image.shape)
     badly_off = image + rng.normal(0, 0.1, image.shape)
     assert psnr(image, slightly_off) > psnr(image, badly_off)
+
+
+def test_error_per_pixel_reads_on_a_255_scale():
+    from fftsteg.metrics import error_per_pixel
+
+    image = np.zeros((8, 8, 3))
+    off_by_one_pixel_level = np.full((8, 8, 3), 1 / 255)
+    assert error_per_pixel(image, image) == 0.0
+    assert error_per_pixel(image, off_by_one_pixel_level) == pytest.approx(1.0)

@@ -18,6 +18,16 @@ def psnr(a: np.ndarray, b: np.ndarray, max_value: float = 1.0) -> float:
     return float(20 * np.log10(max_value / np.sqrt(error)))
 
 
+def error_per_pixel(a: np.ndarray, b: np.ndarray, scale: float = 255.0) -> float:
+    """Root mean squared error expressed on a 0-255 pixel scale.
+
+    This is the figure most of the deep-steganography literature reports, so
+    it is the one to quote when comparing against published numbers: it reads
+    directly as "the average pixel is off by this much".
+    """
+    return float(np.sqrt(np.mean(np.square(scale * (a.astype("float64") - b.astype("float64"))))))
+
+
 def ssim(a: np.ndarray, b: np.ndarray) -> float:
     """Structural similarity over a colour image."""
     from skimage.metrics import structural_similarity
@@ -30,11 +40,12 @@ def ssim(a: np.ndarray, b: np.ndarray) -> float:
 
 
 def score_pairs(reference: np.ndarray, candidate: np.ndarray) -> dict[str, float]:
-    """Average SSIM / PSNR / MSE over two equally sized image batches."""
+    """Average SSIM / PSNR / MSE / per-pixel error over two image batches."""
     n = reference.shape[0]
-    totals = {"ssim": 0.0, "psnr": 0.0, "mse": 0.0}
+    totals = {"ssim": 0.0, "psnr": 0.0, "mse": 0.0, "px_err": 0.0}
     for i in range(n):
         totals["ssim"] += ssim(reference[i], candidate[i])
         totals["psnr"] += psnr(reference[i], candidate[i])
         totals["mse"] += mse(reference[i], candidate[i])
+        totals["px_err"] += error_per_pixel(reference[i], candidate[i])
     return {key: value / n for key, value in totals.items()}

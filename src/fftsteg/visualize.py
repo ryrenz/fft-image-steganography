@@ -40,6 +40,27 @@ def plot_panel(columns: dict[str, np.ndarray], num_rows: int = 6, path: str | No
     _finish(path)
 
 
+def plot_error_histogram(cover_error, secret_error, path: str | None = None, scale: float = 255.0):
+    """Distribution of per-pixel reconstruction error, cover beside secret.
+
+    A well-behaved model concentrates almost all its mass near zero. A long
+    right tail means a subset of pixels is carrying visible damage, which the
+    averaged metrics hide.
+    """
+    fig = plt.figure(figsize=(15, 5))
+    for index, (title, error) in enumerate(
+        (("Distribution of error in the cover image", cover_error),
+         ("Distribution of error in the secret image", secret_error))
+    ):
+        ax = fig.add_subplot(1, 2, index + 1)
+        ax.hist(scale * error.ravel(), bins=100, density=True, alpha=0.75, facecolor="red")
+        ax.set_title(title)
+        ax.set_xlabel("Absolute error (0-255 scale)")
+        ax.set_xlim(0, 250)
+    plt.tight_layout()
+    _finish(path)
+
+
 def difference(a: np.ndarray, b: np.ndarray, enhance: float = 1.0) -> np.ndarray:
     """Absolute difference between two batches, optionally amplified."""
     return np.clip(np.abs(a - b) * enhance, 0.0, 1.0)
