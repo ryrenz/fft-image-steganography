@@ -72,6 +72,27 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
+如果目标不只是把代码跑起来，而是要复现论文里的数值，请直接用当年实验所在的那套环境——Python 3.8.12、TensorFlow 2.7.0，连 build string 都锁死：
+
+```bash
+conda env create -f environment.yaml && conda activate TF
+# 或者只用 pip：
+pip install -r requirements-lock.txt
+```
+
+<details>
+<summary>三个依赖文件该用哪个？</summary>
+
+| 文件 | 内容 | 什么时候用 |
+|---|---|---|
+| `requirements.txt` | 6 个直接依赖，只写最低版本 | 常规安装，想用较新的包 |
+| `requirements-lock.txt` | 完整 `pip freeze`，所有传递依赖锁版本 | 复现论文结果 |
+| `environment.yaml` | conda 快照，含 build string 和 CUDA 侧的包 | 在一台干净的 GPU 机器上复现 |
+
+两份快照都来自一个和其他课程作业共用的环境，所以里面有本项目根本不会 import 的包。这里选择不做裁剪，以保证快照忠实于原状。国内网络下 conda 解析慢的话，把源换成镜像即可（`channel_alias: https://mirrors.aliyun.com/anaconda`），快照需要的 `intel` 频道那边也有。
+
+</details>
+
 ### 下载数据集
 
 ```bash

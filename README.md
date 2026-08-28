@@ -72,6 +72,33 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
+To reproduce the published numbers rather than just run the code, use the
+environment the experiments were actually run in — Python 3.8.12,
+TensorFlow 2.7.0, pinned to the build string:
+
+```bash
+conda env create -f environment.yaml && conda activate TF
+# or, pip only:
+pip install -r requirements-lock.txt
+```
+
+<details>
+<summary>Which dependency file should I use?</summary>
+
+| File | Contents | Use it when |
+|---|---|---|
+| `requirements.txt` | 6 direct imports, minimum versions | Normal install; you want current packages |
+| `requirements-lock.txt` | Full `pip freeze`, every transitive pin | Reproducing the published results |
+| `environment.yaml` | Conda snapshot with build strings and the CUDA-side packages | Reproducing on a fresh GPU machine |
+
+Both snapshots come from an environment shared with other coursework, so they
+carry packages this project never imports. They are kept unpruned so the
+snapshot stays faithful. If conda is slow to resolve from mainland China, point
+it at a mirror (`channel_alias: https://mirrors.aliyun.com/anaconda`) — the
+`intel` channel the snapshot needs is mirrored there too.
+
+</details>
+
 ### Get the dataset
 
 ```bash
